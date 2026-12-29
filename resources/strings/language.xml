@@ -1,0 +1,121 @@
+<!--
+  LANGUAGE: English (default)
+  Change only the text between <string ...> and </string>; keep the ids.
+  Then run: python tools/make_fonts.py (new letters and length check).
+  Adding a language: see README.md
+-->
+<strings>
+    <string id="AppName">Sachi</string>
+
+    <!-- Weekdays next to the date (from Sunday). 2-3 letters. -->
+    <string id="D0">SUN</string>
+    <string id="D1">MON</string>
+    <string id="D2">TUE</string>
+    <string id="D3">WED</string>
+    <string id="D4">THU</string>
+    <string id="D5">FRI</string>
+    <string id="D6">SAT</string>
+
+    <!-- Weather above the temperature. Short: up to 8-9 letters. -->
+    <string id="WxSun">CLEAR</string>
+    <string id="WxPartly">PARTLY</string>
+    <string id="WxCloud">CLOUDY</string>
+    <string id="WxRain">RAIN</string>
+    <string id="WxSnow">SNOW</string>
+    <string id="WxStorm">STORM</string>
+    <string id="WxFog">FOG</string>
+    <string id="WxWind">WIND</string>
+    <string id="WxNone">SKY</string>
+
+    <!-- Steps on the face: name, "of 4000", cheer when the goal is reached. -->
+    <string id="Steps">STEPS</string>
+    <string id="Of">of</string>
+    <string id="Done">GOAL!</string>
+
+    <!-- Title of the levels screen. -->
+    <string id="Levels">LEVELS</string>
+
+    <!-- Text on the red stamp. Very short: up to 7 letters. -->
+    <string id="StampSteps">STEPS</string>
+    <string id="StampKcal">KCAL</string>
+    <string id="StampWorkout">SPORT</string>
+    <string id="StampMaster">MASTER</string>
+
+    <!-- Goal reached animation (banner at the bottom). -->
+    <string id="GoalTitle">GOAL REACHED</string>
+    <string id="UnitSteps">steps</string>
+    <string id="UnitKcal">active kcal</string>
+    <string id="Workout">workout saved</string>
+    <string id="AllTitle">ALL 4/4</string>
+    <string id="AllText">you are a master</string>
+
+    <!-- Level up animation: 1, 2 and 3 levels at once; category names below (up to 8 letters). -->
+    <string id="Lvl1">LEVEL UP</string>
+    <string id="Lvl2">DOUBLE LEVEL UP</string>
+    <string id="Lvl3">TRIPLE LEVEL UP</string>
+    <string id="CatSteps">STEPS</string>
+    <string id="CatMin">MINUTES</string>
+    <string id="CatSleep">SLEEP</string>
+
+    <!-- Animations: floors, calories, week. Titles up to about 15 letters. -->
+    <string id="FloorsTitle">FLOORS CLIMBED</string>
+    <string id="Floors">floors</string>
+    <string id="KcalTitle">BURN GOAL</string>
+    <string id="WeekTitle">WEEKLY GOAL</string>
+    <string id="Minutes">minutes</string>
+
+    <!-- Side field names (besides weather and steps). Up to 9 letters. -->
+    <string id="Heart">HEART</string>
+    <string id="Calories">CALORIES</string>
+    <string id="Active">ACTIVE</string>
+    <string id="Distance">DISTANCE</string>
+    <string id="FloorsSlot">FLOORS</string>
+    <string id="Body">ENERGY</string>
+    <string id="Stress">STRESS</string>
+    <string id="Messages">ALERTS</string>
+    <string id="Battery">BATTERY</string>
+
+    <!-- Settings menu: values. -->
+    <string id="OptNone">Nothing</string>
+    <string id="OptAuto">Auto</string>
+    <string id="OptOff">Off</string>
+    <string id="OptClassic">Classic</string>
+    <string id="OptLight">Light</string>
+    <string id="OptHeavy">Heavy</string>
+    <string id="OptSeal">Seal</string>
+    <string id="OptRedHour">Red hours</string>
+    <string id="OptSystem">As watch</string>
+    <string id="OptIcon">Icon and %</string>
+    <string id="OptBar">Bar on the left</string>
+    <string id="OptDay">Always day</string>
+    <string id="OptNight">Always night</string>
+    <string id="OptFromLevels">From levels</string>
+
+    <!-- Settings menu: titles. -->
+    <string id="SetTitle">Sachi settings</string>
+    <string id="SetLeft">Left field</string>
+    <string id="SetRight">Right field</string>
+    <string id="SetTimeStyle">Clock style</string>
+    <string id="SetHourFormat">Hour format</string>
+    <string id="SetBattery">Battery</string>
+    <string id="SetTheme">Theme</string>
+    <string id="SetNightStart">Night from</string>
+    <string id="SetNightEnd">Night until</string>
+    <string id="SetTemp">Temperature</string>
+    <string id="SetDate">Date</string>
+    <string id="SetLevels">Levels</string>
+    <string id="SetLevelS">Steps level</string>
+    <string id="SetLevelM">Minutes level</string>
+    <string id="SetLevelE">Sleep level</string>
+    <string id="SetGarden">Decorations</string>
+    <string id="SetGold">Golden sign</string>
+    <string id="SetShine">Master shine</string>
+    <string id="SetStepGoal">Step goal</string>
+    <string id="SetKcalGoal">Active kcal goal</string>
+    <string id="SetCalGoal">Calorie goal</string>
+    <string id="SetIconAnim">Moving icons</string>
+    <string id="SetHourAnim">Hourly painting</string>
+    <string id="SetGoalAnim">Goal animations</string>
+    <string id="SetReset">Reset progress</string>
+    <string id="SetResetAsk">Delete level progress?</string>
+</strings>

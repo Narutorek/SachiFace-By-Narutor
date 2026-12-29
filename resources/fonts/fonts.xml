@@ -1,0 +1,8 @@
+<fonts>
+  <font id="FTime" filename="time.fnt" antialias="true"/>
+  <font id="FBig" filename="big.fnt" antialias="true"/>
+  <font id="FMid" filename="mid.fnt" antialias="true"/>
+  <font id="FSmall" filename="small.fnt" antialias="true"/>
+  <font id="FTimeLight" filename="time_light.fnt" antialias="true"/>
+  <font id="FTimeHeavy" filename="time_heavy.fnt" antialias="true"/>
+</fonts>

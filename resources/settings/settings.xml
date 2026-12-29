@@ -1,0 +1,175 @@
+<settings>
+    <setting propertyKey="@Properties.leftSlot" title="@Strings.SetLeft">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptNone</listEntry>
+            <listEntry value="1">@Strings.WxNone</listEntry>
+            <listEntry value="2">@Strings.Steps</listEntry>
+            <listEntry value="3">@Strings.Heart</listEntry>
+            <listEntry value="4">@Strings.Calories</listEntry>
+            <listEntry value="5">@Strings.Active</listEntry>
+            <listEntry value="6">@Strings.Distance</listEntry>
+            <listEntry value="7">@Strings.FloorsSlot</listEntry>
+            <listEntry value="8">@Strings.CatMin</listEntry>
+            <listEntry value="9">@Strings.Body</listEntry>
+            <listEntry value="10">@Strings.Stress</listEntry>
+            <listEntry value="11">@Strings.Messages</listEntry>
+            <listEntry value="12">@Strings.Battery</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.rightSlot" title="@Strings.SetRight">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptNone</listEntry>
+            <listEntry value="1">@Strings.WxNone</listEntry>
+            <listEntry value="2">@Strings.Steps</listEntry>
+            <listEntry value="3">@Strings.Heart</listEntry>
+            <listEntry value="4">@Strings.Calories</listEntry>
+            <listEntry value="5">@Strings.Active</listEntry>
+            <listEntry value="6">@Strings.Distance</listEntry>
+            <listEntry value="7">@Strings.FloorsSlot</listEntry>
+            <listEntry value="8">@Strings.CatMin</listEntry>
+            <listEntry value="9">@Strings.Body</listEntry>
+            <listEntry value="10">@Strings.Stress</listEntry>
+            <listEntry value="11">@Strings.Messages</listEntry>
+            <listEntry value="12">@Strings.Battery</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.timeStyle" title="@Strings.SetTimeStyle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptClassic</listEntry>
+            <listEntry value="1">@Strings.OptLight</listEntry>
+            <listEntry value="2">@Strings.OptHeavy</listEntry>
+            <listEntry value="3">@Strings.OptSeal</listEntry>
+            <listEntry value="4">@Strings.OptRedHour</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hourFormat" title="@Strings.SetHourFormat">
+        <settingConfig type="list">
+            <listEntry value="0">24h</listEntry>
+            <listEntry value="1">12h</listEntry>
+            <listEntry value="2">@Strings.OptSystem</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.battery" title="@Strings.SetBattery">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptIcon</listEntry>
+            <listEntry value="1">@Strings.OptBar</listEntry>
+            <listEntry value="2">@Strings.OptOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.theme" title="@Strings.SetTheme">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptAuto</listEntry>
+            <listEntry value="1">@Strings.OptDay</listEntry>
+            <listEntry value="2">@Strings.OptNight</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nightStart" title="@Strings.SetNightStart">
+        <settingConfig type="list">
+            <listEntry value="18">18</listEntry>
+            <listEntry value="19">19</listEntry>
+            <listEntry value="20">20</listEntry>
+            <listEntry value="21">21</listEntry>
+            <listEntry value="22">22</listEntry>
+            <listEntry value="23">23</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nightEnd" title="@Strings.SetNightEnd">
+        <settingConfig type="list">
+            <listEntry value="5">5</listEntry>
+            <listEntry value="6">6</listEntry>
+            <listEntry value="7">7</listEntry>
+            <listEntry value="8">8</listEntry>
+            <listEntry value="9">9</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.tempUnit" title="@Strings.SetTemp">
+        <settingConfig type="list">
+            <listEntry value="0">°C</listEntry>
+            <listEntry value="1">°F</listEntry>
+            <listEntry value="2">@Strings.OptSystem</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.showDate" title="@Strings.SetDate">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.levels" title="@Strings.SetLevels">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.levelS" title="@Strings.SetLevelS">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptAuto</listEntry>
+            <listEntry value="0">0</listEntry>
+            <listEntry value="1">1</listEntry>
+            <listEntry value="2">2</listEntry>
+            <listEntry value="3">3</listEntry>
+            <listEntry value="4">4</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.levelM" title="@Strings.SetLevelM">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptAuto</listEntry>
+            <listEntry value="0">0</listEntry>
+            <listEntry value="1">1</listEntry>
+            <listEntry value="2">2</listEntry>
+            <listEntry value="3">3</listEntry>
+            <listEntry value="4">4</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.levelE" title="@Strings.SetLevelE">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptAuto</listEntry>
+            <listEntry value="0">0</listEntry>
+            <listEntry value="1">1</listEntry>
+            <listEntry value="2">2</listEntry>
+            <listEntry value="3">3</listEntry>
+            <listEntry value="4">4</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.garden" title="@Strings.SetGarden">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.gold" title="@Strings.SetGold">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.shine" title="@Strings.SetShine">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.stepGoal" title="@Strings.SetStepGoal">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.OptFromLevels</listEntry>
+            <listEntry value="1">Garmin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.kcalGoal" title="@Strings.SetKcalGoal">
+        <settingConfig type="list">
+            <listEntry value="200">200</listEntry>
+            <listEntry value="300">300</listEntry>
+            <listEntry value="400">400</listEntry>
+            <listEntry value="500">500</listEntry>
+            <listEntry value="600">600</listEntry>
+            <listEntry value="800">800</listEntry>
+            <listEntry value="1000">1000</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.calGoal" title="@Strings.SetCalGoal">
+        <settingConfig type="list">
+            <listEntry value="1500">1500</listEntry>
+            <listEntry value="1800">1800</listEntry>
+            <listEntry value="2000">2000</listEntry>
+            <listEntry value="2200">2200</listEntry>
+            <listEntry value="2500">2500</listEntry>
+            <listEntry value="2800">2800</listEntry>
+            <listEntry value="3000">3000</listEntry>
+            <listEntry value="3500">3500</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.iconAnim" title="@Strings.SetIconAnim">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.hourAnim" title="@Strings.SetHourAnim">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.goalAnim" title="@Strings.SetGoalAnim">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

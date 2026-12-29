@@ -1,0 +1,26 @@
+<!-- initial values; each one is described in source/Settings.mc -->
+<properties>
+    <property id="leftSlot" type="number">1</property>
+    <property id="rightSlot" type="number">2</property>
+    <property id="battery" type="number">0</property>
+    <property id="timeStyle" type="number">0</property>
+    <property id="hourFormat" type="number">0</property>
+    <property id="theme" type="number">0</property>
+    <property id="nightStart" type="number">20</property>
+    <property id="nightEnd" type="number">8</property>
+    <property id="tempUnit" type="number">0</property>
+    <property id="showDate" type="boolean">true</property>
+    <property id="levels" type="boolean">true</property>
+    <property id="levelS" type="number">-1</property>
+    <property id="levelM" type="number">-1</property>
+    <property id="levelE" type="number">-1</property>
+    <property id="garden" type="boolean">true</property>
+    <property id="gold" type="boolean">true</property>
+    <property id="shine" type="boolean">true</property>
+    <property id="stepGoal" type="number">0</property>
+    <property id="calGoal" type="number">2200</property>
+    <property id="iconAnim" type="boolean">true</property>
+    <property id="kcalGoal" type="number">500</property>
+    <property id="hourAnim" type="boolean">true</property>
+    <property id="goalAnim" type="boolean">true</property>
+</properties>
