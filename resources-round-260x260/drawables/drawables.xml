@@ -1,0 +1,62 @@
+<drawables>
+  <bitmap id="Bg" filename="bg.png" dithering="none"/>
+  <bitmap id="BgNight" filename="bg_night.png" dithering="none"/>
+  <bitmap id="Dot" filename="dot.png" dithering="none"/>
+  <bitmap id="Gold" filename="gold.png" dithering="none"/>
+  <bitmap id="Shine" filename="shine.png" dithering="none"/>
+  <bitmap id="Ink" filename="ink.png" dithering="none"/>
+  <bitmap id="Icon" filename="icon.png"/>
+  <bitmap id="GM1d" filename="g_m1d.png" dithering="none"/>
+  <bitmap id="GM1n" filename="g_m1n.png" dithering="none"/>
+  <bitmap id="GM2d" filename="g_m2d.png" dithering="none"/>
+  <bitmap id="GM2n" filename="g_m2n.png" dithering="none"/>
+  <bitmap id="GM3d" filename="g_m3d.png" dithering="none"/>
+  <bitmap id="GM3n" filename="g_m3n.png" dithering="none"/>
+  <bitmap id="GM4d" filename="g_m4d.png" dithering="none"/>
+  <bitmap id="GM4n" filename="g_m4n.png" dithering="none"/>
+  <bitmap id="GS1d" filename="g_s1d.png" dithering="none"/>
+  <bitmap id="GS1n" filename="g_s1n.png" dithering="none"/>
+  <bitmap id="GS2d" filename="g_s2d.png" dithering="none"/>
+  <bitmap id="GS2n" filename="g_s2n.png" dithering="none"/>
+  <bitmap id="GS3d" filename="g_s3d.png" dithering="none"/>
+  <bitmap id="GS3n" filename="g_s3n.png" dithering="none"/>
+  <bitmap id="GS4d" filename="g_s4d.png" dithering="none"/>
+  <bitmap id="GS4n" filename="g_s4n.png" dithering="none"/>
+  <bitmap id="GE1d" filename="g_e1d.png" dithering="none"/>
+  <bitmap id="GE1n" filename="g_e1n.png" dithering="none"/>
+  <bitmap id="GE2d" filename="g_e2d.png" dithering="none"/>
+  <bitmap id="GE2n" filename="g_e2n.png" dithering="none"/>
+  <bitmap id="GE3d" filename="g_e3d.png" dithering="none"/>
+  <bitmap id="GE3n" filename="g_e3n.png" dithering="none"/>
+  <bitmap id="GE4d" filename="g_e4d.png" dithering="none"/>
+  <bitmap id="GE4n" filename="g_e4n.png" dithering="none"/>
+  <bitmap id="Paper" filename="paper.png" dithering="none"/>
+  <bitmap id="PaperNight" filename="paper_night.png" dithering="none"/>
+  <bitmap id="Wsund" filename="w_sun_d.png" dithering="none"/>
+  <bitmap id="Wsunn" filename="w_sun_n.png" dithering="none"/>
+  <bitmap id="Wmoond" filename="w_moon_d.png" dithering="none"/>
+  <bitmap id="Wmoonn" filename="w_moon_n.png" dithering="none"/>
+  <bitmap id="Wpartlyd" filename="w_partly_d.png" dithering="none"/>
+  <bitmap id="Wpartlyn" filename="w_partly_n.png" dithering="none"/>
+  <bitmap id="Wpartlynd" filename="w_partlyn_d.png" dithering="none"/>
+  <bitmap id="Wpartlynn" filename="w_partlyn_n.png" dithering="none"/>
+  <bitmap id="Wcloudd" filename="w_cloud_d.png" dithering="none"/>
+  <bitmap id="Wcloudn" filename="w_cloud_n.png" dithering="none"/>
+  <bitmap id="Wraind" filename="w_rain_d.png" dithering="none"/>
+  <bitmap id="Wrainn" filename="w_rain_n.png" dithering="none"/>
+  <bitmap id="Wsnowd" filename="w_snow_d.png" dithering="none"/>
+  <bitmap id="Wsnown" filename="w_snow_n.png" dithering="none"/>
+  <bitmap id="Wstormd" filename="w_storm_d.png" dithering="none"/>
+  <bitmap id="Wstormn" filename="w_storm_n.png" dithering="none"/>
+  <bitmap id="Wfogd" filename="w_fog_d.png" dithering="none"/>
+  <bitmap id="Wfogn" filename="w_fog_n.png" dithering="none"/>
+  <bitmap id="Stamp" filename="stamp.png" dithering="none"/>
+  <bitmap id="InkNight" filename="ink_n.png" dithering="none"/>
+  <bitmap id="DotSmall" filename="dot_s.png" dithering="none"/>
+  <bitmap id="InkSmall" filename="ink_s.png" dithering="none"/>
+  <bitmap id="InkSmallNight" filename="ink_sn.png" dithering="none"/>
+  <bitmap id="GoldSmall" filename="gold_s.png" dithering="none"/>
+  <bitmap id="Outline" filename="outline.png"/>
+  <bitmap id="Seal" filename="seal.png"/>
+  <bitmap id="SealX" filename="seal_x.png"/>
+</drawables>

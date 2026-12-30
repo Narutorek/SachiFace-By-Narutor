@@ -116,13 +116,7 @@ module Events {
         Style.stroke(dc, 227, 227, 213, -20, 335 * p, 17, kind.equals("M") ? 0xD4A030 : 0xC41E1E, true);
         if (s > 14) { Garden.petals(dc, s - 14); }
 
-        if (s >= 22) {
-            var k = s < 27 ? 1.0 + (27 - s) * 0.2 : 1.0;
-            var t = new Graphics.AffineTransform();
-            t.scale(k, k);
-            dc.drawBitmap2(350 - 60 * k + shake, 282 - 60 * k + shake, Style.res(Rez.Drawables.Stamp),
-                {:transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR});
-        }
+        if (s >= 22) { stamp(dc, s, shake); }
         if (s < 27) { return; }
         var id = Rez.Strings.StampWorkout;
         if (kind.equals("K")) { id = Rez.Strings.StampSteps; }
@@ -191,21 +185,24 @@ module Events {
         if (dc has :setAntiAlias) { dc.setAntiAlias(false); }
     }
 
-    // ---------- level up: the sign, with a ring for every levelled category ----------
-    function levelUp(dc, s) {
-        var ids = [];
-        var names = [];
-        var all = ["S", "M", "E"];
-        var allNames = [Rez.Strings.CatSteps, Rez.Strings.CatMin, Rez.Strings.CatSleep];
-        for (var i = 0; i < 3; i++) {
-            if ((levelMask & (1 << i)) != 0) {
-                ids.add(all[i]);
-                names.add(allNames[i]);
-            }
-        }
-        var n = ids.size();
-        if (n == 0) { return; }
+    // the stamp lands (s = 22..27)
+    (:zoom)
+    function stamp(dc, s, shake) {
+        var k = s < 27 ? 1.0 + (27 - s) * 0.2 : 1.0;
+        var t = new Graphics.AffineTransform();
+        t.scale(k, k);
+        dc.drawBitmap2(350 - 60 * k + shake, 282 - 60 * k + shake, Style.res(Rez.Drawables.Stamp),
+            {:transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+    }
+    (:flat)
+    function stamp(dc, s, shake) {
+        var up = s < 27 ? (27 - s) * 14 : 0;
+        dc.drawBitmap(290 + shake, 222 + shake - up, Style.res(Rez.Drawables.Stamp));
+    }
 
+    // the small sign on the level up screen
+    (:zoom)
+    function smallSign(dc, s) {
         // small sign on the dot
         var k = 0.5 * (0.6 + 0.4 * ease(s, 0, 10));
         var t = new Graphics.AffineTransform();
@@ -224,6 +221,43 @@ module Events {
             dc.drawBitmap2(227 + (119 - 227) * k, 108 + (54 - 200) * k, Style.res(Rez.Drawables.Gold), opts);
             dc.clearClip();
         }
+    }
+    (:flat)
+    function smallSign(dc, s) {
+        // small sign on the dot (pre-scaled bitmaps, slides in from above)
+        var k = 0.5;
+        var y0 = 108 - ((1.0 - ease(s, 0, 10)) * 30).toNumber();
+        dc.drawBitmap(227 + (128 - 227) * k, y0 + (92 - 200) * k, Style.res(Rez.Drawables.DotSmall));
+        dc.drawBitmap(227 + (119 - 227) * k, y0 + (54 - 200) * k,
+            Style.res(isNight() ? Rez.Drawables.InkSmallNight : Rez.Drawables.InkSmall));
+        // golden parts of the sign (level 4) on this screen too
+        var parts = [["S", 54, 118], ["M", 118, 198], ["E", 198, 346]] as Array<Array>;
+        for (var i = 0; i < 3; i++) {
+            if (!Garden.isGold(parts[i][0] as String)) { continue; }
+            var top = y0 + ((parts[i][1] as Number) - 200) * k;
+            var h = ((parts[i][2] as Number) - (parts[i][1] as Number)) * k;
+            dc.setClip(0, top.toNumber(), 454, h.toNumber() + 1);
+            dc.drawBitmap(227 + (119 - 227) * k, y0 + (54 - 200) * k, Style.res(Rez.Drawables.GoldSmall));
+            dc.clearClip();
+        }
+    }
+
+    // ---------- level up: the sign, with a ring for every levelled category ----------
+    function levelUp(dc, s) {
+        var ids = [];
+        var names = [];
+        var all = ["S", "M", "E"];
+        var allNames = [Rez.Strings.CatSteps, Rez.Strings.CatMin, Rez.Strings.CatSleep];
+        for (var i = 0; i < 3; i++) {
+            if ((levelMask & (1 << i)) != 0) {
+                ids.add(all[i]);
+                names.add(allNames[i]);
+            }
+        }
+        var n = ids.size();
+        if (n == 0) { return; }
+
+        smallSign(dc, s);
 
         var title = Style.txt(n == 1 ? Rez.Strings.Lvl1 : n == 2 ? Rez.Strings.Lvl2 : Rez.Strings.Lvl3);
         var drop = ((1.0 - ease(s, 4, 10)) * 30).toNumber();

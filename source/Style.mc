@@ -43,7 +43,7 @@ module Style {
             if (tip && tail < 40) { rad = rad * (0.3 + 0.7 * Math.sqrt(tail / 40.0)); }
             dc.fillCircle(cx + r * Math.cos(a), cy - r * Math.sin(a), rad);
             if (d >= len) { break; }
-            d += w * 0.22; // fewer circles for a large ring (watchdog)
+            d += w * 0.25; // fewer circles for a large ring (watchdog)
             if (d > len) { d = len; }
         }
         if (dc has :setAntiAlias) { dc.setAntiAlias(false); }

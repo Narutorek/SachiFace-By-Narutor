@@ -1,1 +1,14 @@
 project.manifest = manifest.xml
+
+# (:modern) = API 5 watches (touch, sleep score), (:legacy) = vivoactive 4
+# (:zoom) = drawBitmap2 scaling, (:flat) = pre-scaled images for watches that cannot do it
+base.excludeAnnotations = legacy;flat
+vivoactive4.excludeAnnotations = modern;zoom
+descentg2.excludeAnnotations = legacy;zoom
+descentg2.resourcePath = $(descentg2.resourcePath);resources-flat-390
+fr165.excludeAnnotations = legacy;zoom
+fr165.resourcePath = $(fr165.resourcePath);resources-flat-390
+fr165m.excludeAnnotations = legacy;zoom
+fr165m.resourcePath = $(fr165m.resourcePath);resources-flat-390
+fr70.excludeAnnotations = legacy;zoom
+fr70.resourcePath = $(fr70.resourcePath);resources-flat-390

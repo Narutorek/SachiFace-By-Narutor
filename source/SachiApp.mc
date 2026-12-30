@@ -1,4 +1,5 @@
 import Toybox.Application;
+import Toybox.System;
 import Toybox.WatchUi;
 
 class SachiApp extends Application.AppBase {
@@ -8,8 +9,11 @@ class SachiApp extends Application.AppBase {
 
     function getInitialView() {
         _view = new SachiView();
-        return [ _view, new SachiDelegate(_view) ];
+        return views(_view);
     }
+
+    (:modern) private function views(view) { return [ view, new SachiDelegate(view) ]; }
+    (:legacy) private function views(view) { return [ view ]; }
 
     // settings menu on the watch
     function getSettingsView() {
@@ -25,6 +29,7 @@ class SachiApp extends Application.AppBase {
 }
 
 // press and hold the top right corner to toggle the levels screen
+(:modern)
 class SachiDelegate extends WatchUi.WatchFaceDelegate {
     private var _view;
 
@@ -35,7 +40,8 @@ class SachiDelegate extends WatchUi.WatchFaceDelegate {
 
     function onPress(evt) {
         var p = evt.getCoordinates();
-        if (Settings.get("levels") && p[0] > 270 && p[1] < 160) {
+        var k = 454.0 / System.getDeviceSettings().screenWidth;
+        if (Settings.get("levels") && p[0] * k > 270 && p[1] * k < 160) {
             _view.toggle();
             return true;
         }

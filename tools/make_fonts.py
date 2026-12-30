@@ -12,13 +12,15 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'resources', 'fonts')
+# (resources folder, screen width, font sizes big/mid/small)
+SCREENS = [('resources', 454, (36, 25, 22)), ('resources-round-416x416', 416, (33, 23, 20)),
+           ('resources-round-390x390', 390, (31, 21, 19)), ('resources-round-260x260', 260, (22, 14, 13))]
 TTF = os.path.join(ROOT, 'tools', 'fonts')
 
-# (file name, weight, size)
-FONTS = [('big', 'SemiBold', 36), ('mid', 'Bold', 25), ('small', 'SemiBold', 22)]
+# (file name, weight)
+FONTS = [('big', 'SemiBold'), ('mid', 'Bold'), ('small', 'SemiBold')]
 
-# (font, max width in px, string ids)
+# (font, max width in px on the 454 screen, string ids)
 LIMITS = [
     # side fields: one size for every language
     ('small', 108, 'WxSun WxPartly WxCloud WxRain WxSnow WxStorm WxFog WxWind WxNone'),
@@ -42,7 +44,7 @@ def languages():
     return result
 
 
-def make(name, face, size, chars):
+def make(out, name, face, size, chars):
     font = ImageFont.truetype(os.path.join(TTF, 'CrimsonText-%s.ttf' % face), size)
     ascent, descent = font.getmetrics()
     sheet = Image.new('L', (512, 1024), 0)
@@ -63,11 +65,11 @@ def make(name, face, size, chars):
         x += w + 1
         row = max(row, h)
     height = y + row + 1
-    sheet.crop((0, 0, 512, height)).save(os.path.join(OUT, name + '.png'))
+    sheet.crop((0, 0, 512, height)).save(os.path.join(out, name + '.png'))
     head = ['info face="CrimsonText" size=%d bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1' % size,
             'common lineHeight=%d base=%d scaleW=512 scaleH=%d pages=1 packed=0' % (ascent + descent, ascent, height),
             'page id=0 file="%s.png"' % name, 'chars count=%d' % len(lines)]
-    with open(os.path.join(OUT, name + '.fnt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out, name + '.fnt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(head + lines) + '\n')
     return font, advance
 
@@ -81,12 +83,16 @@ def main():
             if not key.startswith(('Set', 'Opt')):
                 chars |= set(text)
     chars = sorted(c for c in chars if c.isprintable())
-    made = {name: make(name, face, size, chars) for name, face, size in FONTS}
+    made = {}
+    for folder, width, sizes in SCREENS:
+        out = os.path.join(ROOT, folder, 'fonts')
+        os.makedirs(out, exist_ok=True)
+        made[width] = {name: make(out, name, face, size, chars) for (name, face), size in zip(FONTS, sizes)}
 
-    missing = made['mid'][0].getmask(chr(0xE000)).getbbox()
+    missing = made[454]['mid'][0].getmask(chr(0xE000)).getbbox()
     for ch in chars:
         if ord(ch) > 0x2FF:
-            if made['mid'][0].getmask(ch).getbbox() == missing:
+            if made[454]['mid'][0].getmask(ch).getbbox() == missing:
                 print('WARNING: the font has no glyph for', repr(ch))
 
     base = set(langs['resources'])
@@ -94,12 +100,14 @@ def main():
     for lang, strings in langs.items():
         for key in sorted(base - set(strings) - {'AppName'}):
             print('%s: missing string %s (English will be used)' % (lang, key))
-        for font, limit, keys in LIMITS:
-            for key in keys.split():
-                width = sum(made[font][1].get(c, 0) for c in strings.get(key, ''))
-                if width > limit:
-                    problems += 1
-                    print('%s: %s "%s" is too long (%d px, max %d)' % (lang, key, strings[key], width, limit))
+        for folder, screen, sizes in SCREENS:
+            for font, limit, keys in LIMITS:
+                for key in keys.split():
+                    width = sum(made[screen][font][1].get(c, 0) for c in strings.get(key, ''))
+                    allowed = round(limit * screen / 454)
+                    if width > allowed:
+                        problems += 1
+                        print('%s %d: %s "%s" is too long (%d px, max %d)' % (lang, screen, key, strings[key], width, allowed))
     print('Done: %d characters, %d texts to shorten.' % (len(chars), problems))
 
 
