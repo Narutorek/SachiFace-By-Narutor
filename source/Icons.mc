@@ -17,8 +17,9 @@ module Icons {
         return d[:done] == true; // goal reached: flame, footprints, stairs, stopwatch
     }
 
-    function draw(dc, type, cx, cy, level, done, frame, ink, paper, night) {
-        var empty = night ? 0x3A3A3A : 0xD8D0C0;
+    function draw(dc, type, cx, cy, level, done, frame, ink, paper) {
+        // at most 9 arguments on older watches: night is told by the white ink
+        var empty = ink == Graphics.COLOR_WHITE ? 0x3A3A3A : 0xD8D0C0;
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
         if (type == Data.HEART) {
             var beat = frame < 0 ? 1.0 : (frame % 12 < 2 ? 1.2 : (frame % 12 < 4 ? 1.08 : 1.0));

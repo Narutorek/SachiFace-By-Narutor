@@ -1,6 +1,5 @@
 import Toybox.ActivityMonitor;
 import Toybox.Application;
-import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -14,6 +13,9 @@ module Levels {
     const MINUTES = [5, 10, 15, 20]; // daily
     const SLEEP = [70, 80, 90, 90];
     const BAD_DAYS = 2;
+    // used instead of the sleep score: highest Body Battery of the morning
+    const BATTERY_GOALS = [60, 70, 80, 80];
+    var fromBattery = false;
 
     var cache as Dictionary = {}; // storage is read once, then cached
 
@@ -145,17 +147,41 @@ module Levels {
         }
     }
 
+    (:modern)
     function sleepScore() {
-        if ((Toybox has :Complications) && (Complications has :COMPLICATION_TYPE_SLEEP_SCORE)) {
+        if ((Toybox has :Complications) && (Toybox.Complications has :COMPLICATION_TYPE_SLEEP_SCORE)) {
             try {
-                return Complications.getComplication(
-                    new Complications.Id(Complications.COMPLICATION_TYPE_SLEEP_SCORE)).value;
-            } catch (e) {
-                return null;
-            }
+                var score = Toybox.Complications.getComplication(
+                    new Toybox.Complications.Id(Toybox.Complications.COMPLICATION_TYPE_SLEEP_SCORE)).value;
+                fromBattery = false;
+                return score;
+            } catch (e) { } // this watch has no sleep score
         }
-        return null;
+        return morningBattery();
     }
+    (:legacy)
+    function sleepScore() { return morningBattery(); }
+
+    // highest Body Battery between 3:00 and 11:00, null when the watch was not worn
+    function morningBattery() {
+        fromBattery = true;
+        if (!((Toybox has :SensorHistory) && (SensorHistory has :getBodyBatteryHistory))) { return null; }
+        var today = Time.today().value();
+        var it = SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(86400)});
+        var best = null;
+        var s = it.next();
+        while (s != null) {
+            if (s.data != null && s.when != null) {
+                var t = s.when.value() - today;
+                if (t >= 10800 && t <= 39600 && (best == null || s.data > best)) { best = s.data; }
+            }
+            s = it.next();
+        }
+        return best == null ? null : best.toNumber();
+    }
+
+    // call sleepScore() first: it decides which goals apply
+    function sleepGoal() { return target(fromBattery ? BATTERY_GOALS : SLEEP, "E"); }
 
     // was the watch worn last night (heart rate samples 1:00-6:00)
     function wornAtNight(today) {
@@ -178,12 +204,13 @@ module Levels {
         check();
         if (!Settings.get("levels")) { return; }
 
-        // sleep: once a day, after 10:00
-        var score = sleepScore();
-        if (score != null && hour >= 10 && read("sleepDay") != today) {
+        // sleep: once a day, after 10:00 (Body Battery: after 11:00)
+        if (hour >= 10 && read("sleepDay") != today) {
+            var score = sleepScore();
+            if (score == null || (fromBattery && hour < 11)) { return; }
             // same score without night heart rate = old reading, skip
-            if (score != read("sleepLast") || wornAtNight(today)) {
-                apply("E", score >= target(SLEEP, "E"), score < 60);
+            if (fromBattery || score != read("sleepLast") || wornAtNight(today)) {
+                apply("E", score >= sleepGoal(), score < (fromBattery ? 40 : 60));
                 save("sleepDay", today);
                 save("sleepLast", score);
             }
@@ -286,7 +313,7 @@ module Levels {
         badge(dc, "S", 227, 118, ink, paper, font, steps + "/" + stepGoal());
         badge(dc, "M", 120, 270, ink, paper, font, min + "/" + minuteGoal());
         badge(dc, "E", 334, 270, ink, paper, font,
-            (score == null ? "--" : score.toString()) + "/" + target(SLEEP, "E"));
+            (score == null ? "--" : score.toString()) + "/" + sleepGoal());
         if (dc has :setAntiAlias) { dc.setAntiAlias(false); }
     }
 }

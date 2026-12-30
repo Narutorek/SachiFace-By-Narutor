@@ -14,6 +14,7 @@ import Toybox.Weather;
 //   right arc = progress of the right field, left arc = battery (optional),
 //   (339,70) levels button. Settings.mc decides what is enabled.
 class SachiView extends WatchUi.WatchFace {
+    private var _canvas = new Canvas();
     private var _bg;
     private var _timer = null;
     private var _step = -1;        // -1 = no animation
@@ -51,7 +52,8 @@ class SachiView extends WatchUi.WatchFace {
     private var _live = false;     // some icon wants to move
     private var _idle = false;     // the idle timer is running
 
-    function onUpdate(dc) {
+    function onUpdate(screen) {
+        var dc = _canvas.set(screen);
         // reload texts after a language change
         var lang = System.getDeviceSettings().systemLanguage;
         if (lang != _lang) {
@@ -98,6 +100,8 @@ class SachiView extends WatchUi.WatchFace {
         if (night != _night) {
             _night = night;
             _bg = null;
+            Style.cache = {}; // keep the images of one theme only
+            _dot = null;
             _bg = WatchUi.loadResource(night ? Rez.Drawables.BgNight : Rez.Drawables.Bg);
             _ink = night ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
             _paper = night ? Graphics.COLOR_BLACK : DAY_PAPER;
@@ -161,7 +165,7 @@ class SachiView extends WatchUi.WatchFace {
         }
 
         if (Settings.get("levels")) {
-            dc.drawBitmap(339, 70, Style.res(Rez.Drawables.Seal));
+            drawSeal(dc);
         }
     }
 
@@ -210,11 +214,7 @@ class SachiView extends WatchUi.WatchFace {
             var icon = kind.equals("wind") ? "fog" : kind;
             if (_night && kind.equals("sun")) { icon = "moon"; }
             if (_night && kind.equals("partly")) { icon = "partlyn"; }
-            var bmp = Style.weather(icon, _night);
-            var t = new Graphics.AffineTransform();
-            t.scale(0.72, 0.72);
-            dc.drawBitmap2(x - bmp.getWidth() * 0.36, 238 - bmp.getHeight() * 0.36, bmp,
-                           {:transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+            drawWeather(dc, x, Style.weather(icon, _night));
             return;
         }
         var frame = -1;
@@ -224,10 +224,38 @@ class SachiView extends WatchUi.WatchFace {
         }
         // the icon fills up together with the arc after a glance
         Icons.draw(dc, type, x, 234, (d[:level] as Float) * fillLevel(), d[:done] == true && _fill < 0,
-                   frame, _ink, _paper, _night);
+                   frame, _ink, _paper);
         if (d[:sub] != null) {
             text(dc, x, 266, Style.small(), d[:sub] as String, d[:done] ? RED : GREY);
         }
+    }
+
+    // the levels button: only where the face can be touched
+    (:modern) private function drawSeal(dc) { dc.drawBitmap(339, 70, Style.res(Rez.Drawables.Seal)); }
+    (:legacy) private function drawSeal(dc) { }
+
+    (:zoom) private function drawWeather(dc, x, bmp) {
+        var t = new Graphics.AffineTransform();
+        t.scale(0.72, 0.72);
+        dc.drawBitmap2(x - dc.units(bmp.getWidth()) * 0.36, 238 - dc.units(bmp.getHeight()) * 0.36, bmp,
+                       {:transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+    }
+    (:flat) private function drawWeather(dc, x, bmp) { // pre-scaled icons
+        dc.drawBitmap(x - dc.units(bmp.getWidth()) / 2, 238 - dc.units(bmp.getHeight()) / 2, bmp);
+    }
+
+    // movement of the sign in the hourly animation: scale (modern) or vertical shift (legacy)
+    (:zoom) private function signMotion(s) {
+        if (s >= 36) { return s == 36 ? 0.95 : s == 37 ? 1.04 : 1.0; }
+        if (s < 29) { return 1.36; }
+        var t = (s - 28) / 7.0;
+        return 1.36 - 0.36 * t * t; // accelerating fall
+    }
+    (:flat) private function signMotion(s) {
+        if (s >= 36) { return s == 36 ? 9 : s == 37 ? -4 : 0; }
+        if (s < 29) { return -36; }
+        var t = (s - 28) / 7.0;
+        return (-36 * (1.0 - t * t)).toNumber();
     }
 
     private function text(dc, x, y, font, str, color) {
@@ -337,13 +365,7 @@ class SachiView extends WatchUi.WatchFace {
             return;
         }
 
-        var k = 1.36;         // sign enlargement
-        if (s >= 36) {
-            k = s == 36 ? 0.95 : s == 37 ? 1.04 : 1.0;
-        } else if (s >= 29) {
-            var t = (s - 28) / 7.0;
-            k = 1.36 - 0.36 * t * t; // accelerating fall
-        }
+        var k = signMotion(s);
 
         if (s >= 24) { // whole sign: the real bitmap, pause and fall
             Garden.kanji(dc, k, [119, 54, 335, 346], _ink);

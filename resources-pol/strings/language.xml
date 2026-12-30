@@ -17,8 +17,8 @@
     <string id="D6">SOB</string>
 
     <!-- Weather above the temperature. Short: up to 8-9 letters. -->
-    <string id="WxSun">POGODNIE</string>
-    <string id="WxPartly">PRZEJAŚN.</string>
+    <string id="WxSun">SŁOŃCE</string>
+    <string id="WxPartly">PRZEJ.</string>
     <string id="WxCloud">CHMURY</string>
     <string id="WxRain">DESZCZ</string>
     <string id="WxSnow">ŚNIEG</string>

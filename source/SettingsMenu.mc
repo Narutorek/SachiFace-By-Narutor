@@ -62,6 +62,9 @@ module SettingsMenu {
     function create() {
         var menu = new WatchUi.Menu2({:title => Style.txt(Rez.Strings.SetTitle)});
         var all = list();
+        if (Settings.get("levels")) {
+            menu.addItem(new WatchUi.MenuItem(Style.txt(Rez.Strings.Levels), null, "show", null));
+        }
         for (var i = 0; i < all.size(); i++) {
             var key = all[i][0];
             var title = Style.txt(all[i][1]);
@@ -81,6 +84,11 @@ class SettingsDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item) {
         var key = item.getId() as String;
+        if (key.equals("show")) {
+            Levels.check();
+            WatchUi.pushView(new LevelsView(), new WatchUi.BehaviorDelegate(), WatchUi.SLIDE_LEFT);
+            return;
+        }
         if (key.equals("reset")) {
             WatchUi.pushView(new WatchUi.Confirmation(Style.txt(Rez.Strings.SetResetAsk)),
                              new ResetDelegate(), WatchUi.SLIDE_LEFT);

@@ -5,6 +5,26 @@ Polish, German, French, Spanish (chosen by the watch language).
 
 Polish version of this file: [README.pl.md](README.pl.md)
 
+## Supported watches
+
+One project, one store listing. The device list is in `manifest.xml`.
+
+| Screen | Resources | Notes |
+| --- | --- | --- |
+| 454 px AMOLED | `resources/` | base layout |
+| 416 px, 390 px AMOLED | `resources-round-416x416/`, `resources-round-390x390/` | scaled images and fonts |
+| 260 px MIP (vivoactive 4) | `resources-round-260x260/` | 64 colours; `(:legacy)` code: no touch, no bitmap scaling |
+
+Descent G2, Forerunner 165 / 165 Music / 70 cannot scale these bitmaps (`drawBitmap2`
+crashes), so `monkey.jungle` builds them with the `(:flat)` code and `resources-flat-390/`.
+They also keep only on/off transparency: `resources-flat-390/` holds copies with soft edges
+blended into the background (regenerate them after changing a picture).
+
+`source/Canvas.mc` keeps all drawing in 454 x 454 coordinates. Watches without a sleep
+score use the morning Body Battery (goals 60 / 70 / 80 / 80, bad below 40).
+Images in the three extra folders are scaled copies of `resources/drawables`: after
+changing an image, update the copies too. Download all listed devices in the SDK Manager.
+
 ## Using it
 
 | What | How |

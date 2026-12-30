@@ -161,6 +161,7 @@ module Garden {
     var inkBmp = null;
 
     // sign scaled by k (around the centre), clipped to the box [x1,y1,x2,y2]
+    (:zoom)
     function kanji(dc, k, box as Array<Numeric>, ink) {
         if (inkBmp == null) { inkBmp = WatchUi.loadResource(Rez.Drawables.Ink); }
         var t = new Graphics.AffineTransform();
@@ -184,8 +185,28 @@ module Garden {
         dc.clearClip();
     }
 
+    (:zoom)
     function clipScaled(dc, k, b as Array<Numeric>) {
         dc.setClip((227 + (b[0] - 227) * k).toNumber(), (200 + (b[1] - 200) * k).toNumber(),
                    ((b[2] - b[0]) * k).toNumber() + 1, ((b[3] - b[1]) * k).toNumber() + 1);
+    }
+
+    // sign shifted by dy, clipped to the box [x1,y1,x2,y2]
+    (:flat)
+    function kanji(dc, dy, box as Array<Numeric>, ink) {
+        var night = ink == Graphics.COLOR_WHITE;
+        dc.setClip(box[0], box[1] + dy, box[2] - box[0], box[3] - box[1]);
+        dc.drawBitmap(119, 54 + dy, Style.res(night ? Rez.Drawables.InkNight : Rez.Drawables.Ink));
+        // golden parts already during the animation, no jump at the end
+        var parts = [["S", 54, 118], ["M", 118, 198], ["E", 198, 346]] as Array<Array>;
+        for (var i = 0; i < 3; i++) {
+            var top = box[1] > parts[i][1] ? box[1] : parts[i][1];
+            var bottom = box[3] < parts[i][2] ? box[3] : parts[i][2];
+            if (bottom <= top || !isGold(parts[i][0] as String)) { continue; }
+            if (goldBmp == null) { goldBmp = WatchUi.loadResource(Rez.Drawables.Gold); }
+            dc.setClip(box[0], top + dy, box[2] - box[0], bottom - top);
+            dc.drawBitmap(119, 54 + dy, goldBmp);
+        }
+        dc.clearClip();
     }
 }
