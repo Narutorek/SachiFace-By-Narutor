@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-  <iq:application id="7f3a9c21d4e84b6fa1c5e0928b7d6a43" type="watchface" name="@Strings.AppName"
+  <iq:application id="c977aa445c3a4a2582b454c3019f204b" type="watchface" name="@Strings.AppName"
       entry="SachiApp" launcherIcon="@Drawables.Icon" minApiLevel="3.3.0">
     <iq:products>
       <iq:product id="venu445mm"/>
